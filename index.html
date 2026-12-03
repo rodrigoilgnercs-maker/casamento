@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N & R · Nosso Casamento</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4fb;--card:#fff;--ink:#4a4660;--mut:#8b87a3;--blue:#b9d3ee;--blue2:#7fa8d6;--lil:#d9c9f0;--lil2:#a58bd1;--rose:#f5d7e3;--mint:#cfe9dc;--line:#e8e3f3}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#eef4fb,#f6f1fb 50%,#fbf1f6) fixed;min-height:100vh}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0}
+header{text-align:center;padding:28px 16px 8px}
+.mono{width:110px;height:110px;margin:auto}
+header h1{font-size:34px;letter-spacing:.04em}header p{margin:2px 0;color:var(--mut)}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:14px 10px;position:sticky;top:0;background:#f6f4fbd9;backdrop-filter:blur(8px);z-index:5}
+nav button{border:0;background:#fff;color:var(--ink);padding:8px 16px;border-radius:99px;cursor:pointer;font:inherit;box-shadow:0 1px 3px #a58bd122}
+nav button.on{background:linear-gradient(135deg,var(--blue),var(--lil));font-weight:600}
+main{max-width:1050px;margin:auto;padding:8px 14px 60px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 2px 12px #a58bd122;border:1px solid var(--line)}
+.card h3{font-size:20px;margin-bottom:6px}.big{font-size:28px;font-family:'Cormorant Garamond',serif;font-weight:600}
+.mut{color:var(--mut);font-size:13px}.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--lil2))}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}th{background:#efe9f9;font-weight:600}
+.tw{overflow-x:auto;border-radius:14px;box-shadow:0 2px 12px #a58bd122}
+input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff;max-width:100%}input[type=number]{width:105px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer}.chip.on{background:var(--lil);border-color:var(--lil2)}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--blue)}.tag.E{background:var(--rose)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:10px 14px}summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap}summary b{flex:1;min-width:180px}
+.s-Pago{background:var(--mint)}.s-Reservado{background:var(--rose)}.pill{padding:1px 9px;border-radius:99px;font-size:12px}
+.btn{border:0;background:linear-gradient(135deg,var(--blue2),var(--lil2));color:#fff;padding:8px 14px;border-radius:12px;cursor:pointer;font:inherit}
+.mesas{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.mesas .card{padding:12px}.mesas li{font-size:13px}.mesas ul{padding-left:16px;margin:6px 0}
+.warn{color:#c0577a;font-weight:600}.hide{display:none}small a{color:var(--lil2)}
+</style></head><body>
+<header>
+<svg class="mono" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d3ee"/><stop offset="1" stop-color="#d9c9f0"/></linearGradient></defs>
+<circle cx="60" cy="60" r="56" fill="url(#g)"/><circle cx="60" cy="60" r="50" fill="none" stroke="#fff" stroke-width="1.5"/>
+<text x="38" y="76" font-family="Cormorant Garamond,Georgia,serif" font-size="46" font-weight="600" fill="#4a4660" text-anchor="middle">N</text>
+<text x="84" y="76" font-family="Cormorant Garamond,Georgia,serif" font-size="46" font-weight="600" fill="#4a4660" text-anchor="middle">R</text>
+<text x="61" y="70" font-family="Cormorant Garamond,Georgia,serif" font-size="24" fill="#fff" text-anchor="middle">&amp;</text></svg>
+<h1>Natiany &amp; Rodrigo</h1><p id="sub"></p></header>
+<nav id="nav"></nav><main id="app"></main>
+<script src="data.js"></script>
+<script>
+const D=window.DATA,K='nr_casamento_v1',$=s=>document.querySelector(s);
+let S=JSON.parse(localStorage.getItem(K)||'{}');S={cotas:{},g:{},forn:{},chk:{},extra:[],ipca:D.ipca,...S};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const R=n=>(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const p27=i=>Math.round(i.p26*(1+S.ipca)),cota=i=>Math.ceil(p27(i)/i.cotas/5)*5;
+const guests=()=>[...D.convidados,...S.extra].map((g,n)=>({...g,n,...(S.g[n]||{})}));
+const conta=x=>!(x.tipo==='Criança'&&x.idade!=null&&x.idade<=5),LIM=100;
+const forn=()=>D.fornecedores.map((f,n)=>({...f,n,...(S.forn[n]||{})}));
+const chk=()=>D.checklist.map((c,n)=>({...c,n,done:S.chk[n]??c.done}));
+let tab='painel',F={cat:'Todas',q:'',lado:'',grupo:''};
+const tabs={painel:'Painel',presentes:'Presentes',orc:'Orçamento',conv:'Convidados',mesas:'Mesas',cer:'Cerimônia',chk:'Checklist'};
+const nCotas=()=>{let t=0,p=0,v=0,tv=0;D.presentes.forEach(i=>{for(let k=1;k<=i.cotas;k++){t++;tv+=cota(i);if((S.cotas[i.id+'-'+k]||{}).s==='Pago'){p++;v+=cota(i)}}});return{t,p,v,tv}};
+const dias=()=>Math.max(0,Math.ceil((new Date(D.data)-new Date())/864e5));
+function bar(a,b){return `<div class=bar><i style="width:${b?Math.min(100,a/b*100):0}%"></i></div>`}
+function painel(){const c=nCotas(),f=forn(),g=guests(),k=chk(),pv=f.reduce((a,x)=>a+(+x.prev||0),0),ct=f.reduce((a,x)=>a+(+x.cont||0),0),pg=f.reduce((a,x)=>a+(+x.pago||0),0),
+ gc=g.filter(conta),gr=x=>gc.filter(y=>y.grupo===x).length,conf=gc.filter(y=>y.rsvp==='Confirmado').length,kids=g.length-gc.length,A=gr('A'),B=gr('B'),C=gr('C'),done=k.filter(x=>x.done).length;
+ return `<div class=grid>
+ <div class=card><h3>Contagem regressiva</h3><div class=big>${dias()} dias</div><div class=mut>${e(D.igreja)} · 09/10/2027 às 18h</div></div>
+ <div class=card><h3>Orçamento</h3><div class=big>${R(ct||pv)}</div><div class=mut>previsto ${R(pv)} · contratado ${R(ct)}</div>${bar(pg,ct||pv)}<div class=mut>pago ${R(pg)} · em aberto ${R(Math.max(0,(ct||pv)-pg))}</div></div>
+ <div class=card><h3>Convidados (meta ${LIM})</h3><div class=big>${A} <span class=mut>só A</span></div><div class=mut>A: ${A} · B: ${B} · C: ${C} · crianças ≤5 fora da conta: ${kids}</div>${bar(A,LIM)}
+ <div class=mut>Vagas após A: <b>${LIM-A}</b> · A+B: ${A+B} (${A+B>LIM?'<span class=warn>passa '+(A+B-LIM)+'</span>':'cabe'}) · A+B+C: ${A+B+C}</div><div class=mut>${conf} confirmados · inclui fornecedores</div></div>
+ <div class=card><h3>Lista de presentes</h3><div class=big>${R(c.v)}</div><div class=mut>recebido de ${R(c.tv)} (2027)</div>${bar(c.p,c.t)}<div class=mut>${c.p} de ${c.t} cotas pagas</div></div>
+ <div class=card><h3>Checklist</h3><div class=big>${done}/${k.length}</div>${bar(done,k.length)}<div class=mut>${e((k.find(x=>!x.done)||{}).tarefa||'Tudo pronto!')}</div></div></div>
+ <p class=mut>A = convite definido · B = moram longe, presença incerta · C = não prioritários, só se sobrar vaga. A meta de 100 já inclui padre, cerimonialistas, fotógrafos e DJ; crianças até 5 anos não contam.</p><p class=mut>Identidade visual: azul-hortênsia + lilás suave · cerimônia católica com efeito civil · recepção para até 100 convidados.</p>`}
+function presentes(){const cats=['Todas',...new Set(D.presentes.map(i=>i.cat))];
+ const list=D.presentes.filter(i=>(F.cat==='Todas'||i.cat===F.cat)&&i.nome.toLowerCase().includes(F.q.toLowerCase()));
+ return `<div class=card><h3>Reajuste para 2027</h3><span class=mut>Preços pesquisados em dez/2026; projeção de mercado (Focus) de IPCA 2027 ≈ 5%. Reajuste aplicado até outubro/2027:</span>
+ <input type=number step=0.5 id=ipca value="${(S.ipca*100).toFixed(1)}" style="width:80px"> %</div>
+ <div class=tools>${cats.map(c=>`<span class="chip ${F.cat===c?'on':''}" data-cat="${e(c)}">${e(c)}</span>`).join('')}<input id=q placeholder="Buscar presente…" value="${e(F.q)}"></div>
+ ${list.map(i=>{let p=0;const rows=[];for(let k=1;k<=i.cotas;k++){const c=S.cotas[i.id+'-'+k]||{s:'Disponível',g:''};if(c.s==='Pago')p++;
+ rows.push(`<tr><td>${k}/${i.cotas}</td><td>${R(cota(i))}</td><td><select data-c="${i.id}-${k}" data-f=s>${['Disponível','Reservado','Pago'].map(s=>`<option ${c.s===s?'selected':''}>${s}</option>`).join('')}</select></td><td><input data-c="${i.id}-${k}" data-f=g value="${e(c.g)}" placeholder="Convidado"></td></tr>`)}
+ return `<details><summary><b>${e(i.nome)}</b><span class="tag ${i.fonte}">${i.fonte==='P'?'preço pesquisado':'estimado'}</span><span class=mut>${R(i.p26)} hoje → <b>${R(p27(i))}</b> em 2027</span><span>${i.cotas>1?i.cotas+' cotas de '+R(cota(i)):'1 cota'} · ${p}/${i.cotas} pagas</span></summary>
+ <div class=tw style="margin-top:8px"><table><tr><th>Cota</th><th>Valor</th><th>Status</th><th>Convidado</th></tr>${rows.join('')}</table></div></details>`}).join('')}`}
+function orc(){const f=forn(),T=k=>f.reduce((a,x)=>a+(+x[k]||0),0);
+ return `<div class=tw><table><tr><th>Categoria</th><th>Fornecedor</th><th>Contato</th><th>Previsto</th><th>Contratado</th><th>Pago</th><th>Saldo</th><th>Status</th></tr>
+ ${f.map(x=>{const s=!x.cont?'A cotar':x.cont-x.pago<=0?'Quitado':x.pago>0?'Parcial':'Pendente';return `<tr><td>${e(x.cat)}</td>
+ <td><input data-fo="${x.n}" data-f=forn value="${e(x.forn)}" style="width:150px"></td><td><input data-fo="${x.n}" data-f=contato value="${e(x.contato)}" style="width:120px"></td>
+ ${['prev','cont','pago'].map(k=>`<td><input type=number data-fo="${x.n}" data-f=${k} value="${x[k]||''}"></td>`).join('')}
+ <td>${x.cont?R(x.cont-(x.pago||0)):'—'}</td><td>${s}</td></tr>`}).join('')}
+ <tr><th colspan=3>TOTAIS</th><th>${R(T('prev'))}</th><th>${R(T('cont'))}</th><th>${R(T('pago'))}</th><th>${R(T('cont')-T('pago'))}</th><th></th></tr></table></div>
+ <p class=mut>Dica: a cerimonialista (Ingryde Aragão) já está com 50% pago. Valores de igreja vieram da aba “Igreja e Cartório”.</p>`}
+function conv(){const g=guests().filter(x=>(!F.lado||x.lado===F.lado)&&(!F.grupo||x.grupo===F.grupo)&&x.nome.toLowerCase().includes(F.q.toLowerCase()));
+ const op=(a,v)=>a.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('');
+ return `<div class=tools><input id=q placeholder="Buscar convidado…" value="${e(F.q)}"><select id=lado>${op(['','Noiva','Noivo','Ambos'],F.lado)}</select><select id=grupo>${op(['','A','B','C'],F.grupo)}</select><button class=btn id=add>+ Convidado</button><span class=mut>${g.length} exibidos · ${g.filter(conta).length} contam na meta</span></div><div class=mut>A = definido · B = longe/incerto · C = só se sobrar vaga · crianças ≤5 anos não contam</div>
+ <div class=tw><table><tr><th>Nome</th><th>Lado</th><th>Tipo</th><th>Grupo</th><th>RSVP</th><th>Mesa</th></tr>
+ ${g.map(x=>`<tr><td>${e(x.nome)}${x.idade?` <span class=mut>(${x.idade} anos${conta(x)?'':' · não conta'})</span>`:''}</td><td>${x.lado||''}</td><td>${x.tipo||''}</td>
+ <td><select data-g="${x.n}" data-f=grupo>${op(['A','B','C'],x.grupo)}</select></td><td><select data-g="${x.n}" data-f=rsvp>${op(['Pendente','Confirmado','Recusou'],x.rsvp||'Pendente')}</select></td>
+ <td><select data-g="${x.n}" data-f=mesa>${op(['','1','2','3','4','5','6','7','8','9','10'],x.mesa||'')}</select></td></tr>`).join('')}</table></div>`}
+function mesas(){const g=guests().filter(conta);return `<p class=mut>Atribua a mesa na aba Convidados. 10 mesas · até 10 lugares (crianças até 5 anos não entram na conta).</p><div class=mesas>${[...Array(10)].map((_,i)=>{const m=g.filter(x=>x.mesa==String(i+1));
+ return `<div class=card><h3>Mesa ${i+1}</h3><span class="${m.length>10?'warn':'mut'}">${m.length}/10</span><ul>${m.map(x=>`<li>${e(x.nome)}</li>`).join('')}</ul></div>`}).join('')}</div>
+ <p class=mut>Sem mesa: ${g.filter(x=>!x.mesa&&x.grupo!=='C').length} convidados (A+B).</p>`}
+function cer(){return `<div class=grid><div class=card><h3>Cerimônia</h3>${e(D.igreja)}<br>${e(D.end)}<br>09/10/2027 · 18h<br>${e(D.padre)}</div></div>
+ <h2 style="margin:18px 0 8px">Cortejo</h2><div class=tw><table><tr><th>#</th><th>Momento</th><th>Quem entra</th></tr>${D.cortejo.map(c=>`<tr><td>${c.n}</td><td>${e(c.momento)}</td><td>${e(c.quem)}</td></tr>`).join('')}</table></div>
+ <h2 style="margin:18px 0 8px">Músicas escolhidas</h2><div class=tw><table>${D.musicas.map(m=>`<tr><td>${e(m[0])}</td><td>${e(m[1])}</td></tr>`).join('')}</table></div>
+ <p class=mut>Valide o repertório com a paróquia: no rito litúrgico, canções românticas não substituem os cantos próprios da missa.</p>`}
+function chkv(){return chk().map(c=>`<label class=card style="display:flex;gap:10px;margin:8px 0;align-items:center"><input type=checkbox data-k="${c.n}" ${c.done?'checked':''}><span><b>${e(c.etapa)}</b> — ${e(c.tarefa)}${c.prazo?` <span class=mut>· prazo ${c.prazo.split('-').reverse().join('/')}</span>`:''}</span></label>`).join('')}
+function render(){$('#sub').textContent=`09 de outubro de 2027 · ${dias()} dias para o grande dia`;
+ $('#nav').innerHTML=Object.entries(tabs).map(([k,v])=>`<button data-t=${k} class="${tab===k?'on':''}">${v}</button>`).join('')+`<button data-t=bk>⇩ Backup</button>`;
+ const o=[...document.querySelectorAll('details[open]')].map(d=>d.querySelector('b').textContent);
+ $('#app').innerHTML={painel,presentes,orc,conv,mesas,cer,chk:chkv}[tab]();
+ document.querySelectorAll('details').forEach(d=>{if(o.includes(d.querySelector('b').textContent))d.open=true})}
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-t],[data-cat],#add');if(!t)return;
+ if(t.dataset.t==='bk'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='casamento-nr-backup.json';a.click();return}
+ if(t.dataset.t){tab=t.dataset.t;F={cat:'Todas',q:'',lado:'',grupo:''}}if(t.dataset.cat)F.cat=t.dataset.cat;
+ if(t.id==='add'){const n=prompt('Nome do convidado:');if(n){const l=prompt('Lado (Noiva/Noivo/Ambos):','Noiva');S.extra.push({nome:n,lado:l,tipo:'Adulto',grupo:'B'});save()}}render()});
+document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset;
+ if(t.id==='ipca'){S.ipca=(+t.value||0)/100}else if(t.id==='q'){F.q=t.value}else if(t.id==='lado'){F.lado=t.value}else if(t.id==='grupo'){F.grupo=t.value}
+ else if(d.c){const c=S.cotas[d.c]=S.cotas[d.c]||{s:'Disponível',g:''};c[d.f]=t.value}
+ else if(d.g!==undefined){(S.g[d.g]=S.g[d.g]||{})[d.f]=t.value}
+ else if(d.fo!==undefined){(S.forn[d.fo]=S.forn[d.fo]||{})[d.f]=t.type==='number'?+t.value:t.value}
+ else if(d.k!==undefined){S.chk[d.k]=t.checked}
+ save();render()});
+render();
+</script></body></html>
